@@ -1,0 +1,12 @@
+.status {
+  font-size: 18px;
+  font-weight: 700;
+  min-height: 28px;
+  color: #e2e8f0;
+  font-family: 'Syne', sans-serif;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.status.win { color: #68d391; }
+.status.draw { color: #f6ad55; }

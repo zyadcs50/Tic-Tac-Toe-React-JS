@@ -1,0 +1,41 @@
+.turn-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.turn-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.turn-dot.x { background: #63b3ed; }
+.turn-dot.o { background: #f687b3; }
+
+.turn-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #718096;
+  font-family: 'DM Mono', monospace;
+}
+
+.turn-sym {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-family: 'DM Mono', monospace;
+  transition: color 0.2s;
+}
+
+.turn-sym.x { color: #63b3ed; }
+.turn-sym.o { color: #f687b3; }

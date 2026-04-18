@@ -1,0 +1,83 @@
+.cell {
+  width: 100px;
+  height: 100px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(148, 163, 184, 0.12) 0%, rgba(100, 116, 139, 0.08) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.cell:hover:not(.filled):not(.gameover) {
+  transform: translateY(-2px);
+  background: linear-gradient(160deg, rgba(148, 163, 184, 0.18) 0%, rgba(100, 116, 139, 0.13) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 14px 28px rgba(0, 0, 0, 0.4);
+}
+
+
+.cell:active:not(.filled):not(.gameover) {
+  transform: scale(0.96);
+}
+
+.cell.filled {
+  cursor: default;
+}
+
+.cell.gameover {
+  cursor: not-allowed;
+}
+
+.cell.winning {
+  background: linear-gradient(160deg, rgba(104, 211, 145, 0.18) 0%, rgba(72, 187, 120, 0.1) 100%);
+  border-color: rgba(104, 211, 145, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(104, 211, 145, 0.2),
+    0 8px 24px rgba(104, 211, 145, 0.15);
+}
+
+.sym {
+  font-family: 'DM Mono', monospace;
+  font-size: 40px;
+  font-weight: 700;
+  animation: pop-in 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.cell[data-sym="X"] .sym {
+  color: #63b3ed;
+}
+
+.cell[data-sym="O"] .sym {
+  color: #f687b3;
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .cell {
+    width: 85px;
+    height: 85px;
+    border-radius: 14px;
+  }
+
+  .sym {
+    font-size: 34px;
+  }
+}
